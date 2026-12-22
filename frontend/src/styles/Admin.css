@@ -1,0 +1,49 @@
+.admin-container{min-height:65vh}
+.admin-header{align-items:flex-start}
+.admin-header .food-category{display:block;margin-bottom:9px}
+.admin-section-title{font-size:23px;letter-spacing:-.5px;margin:28px 0 16px}
+.admin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;margin-bottom:24px}
+.metric-card{padding:18px 20px;border:1px solid var(--line);text-align:left;border-radius:13px;background:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);color:var(--ink)}
+.metric-card span{color:var(--muted);font-size:13px;font-weight:650}
+.metric-card strong{font-size:31px;font-weight:800;letter-spacing:-1px}
+button.metric-card:hover,.metric-card.selected{border-color:var(--accent);background:#fff7f2}
+.admin-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.admin-card{padding:25px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:13px;box-shadow:var(--shadow)}
+.admin-card:hover{border-color:#efc4b3}
+.admin-card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#fff0e9;color:var(--accent);font-size:26px}
+.admin-card h2{font-size:21px;letter-spacing:-.5px}.admin-card p{line-height:1.6;color:var(--muted);font-size:14px;flex:1}.admin-card>span:last-child{font-size:14px;color:var(--accent);font-weight:750}
+.admin-orders-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.admin-table-wrapper{overflow:auto;border:1px solid var(--line);background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.admin-table{width:100%;border-collapse:collapse;text-align:left;min-width:620px}
+.admin-table th{background:#f0f2ed;color:#525b50;font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:750}
+.admin-table td,.admin-table th{padding:15px 18px;border-bottom:1px solid var(--line)}
+.admin-table td{font-size:14px}
+.admin-table td a{color:var(--accent);font-weight:700}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-table-wrapper>p{padding:20px;color:var(--muted)}
+.table-image{width:75px;height:60px;object-fit:cover;border-radius:8px}
+.delete-btn{border:1px solid #e7b2a9!important;background:#fff!important;color:#a83223!important;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px}
+.restaurant-selector{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.restaurant-selector label{font-size:14px;font-weight:700}
+.restaurant-selector select,.form-container input:not([type=checkbox]),.form-container textarea,.form-container select{border:1px solid #dedfd7;border-radius:8px;padding:12px;background:#fafbf8;color:var(--ink);font-size:14px}
+.restaurant-selector select{min-width:220px}
+.restaurant-selector .add-btn{width:auto;margin-left:auto}
+.admin-food-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.admin-food-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.admin-food-card>img{width:100%;height:135px;object-fit:cover}
+.admin-food-info{padding:15px;display:flex;flex-direction:column;gap:7px}
+.admin-food-info h3{font-size:17px}.admin-food-info p{font-size:13px;color:var(--muted)}
+.admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.admin-actions button,.admin-actions a{padding:8px 11px;border:1px solid #d9e1d5;background:#f0f5ed;color:var(--green);border-radius:8px;font-size:13px;font-weight:700}
+.form-container{max-width:660px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:auto;box-shadow:var(--shadow)}
+.form-container h1{margin-bottom:21px;font-size:28px}
+.form-container form{display:flex;flex-direction:column;gap:10px}
+.form-container label{font-size:13px;font-weight:700;margin-top:6px}
+.form-container textarea{min-height:95px;resize:vertical}
+.status-label{display:flex;align-items:center;gap:8px}
+.status-label input{accent-color:var(--green);width:18px;height:18px}
+.form-container button[type=submit]{border:0;background:var(--accent);color:#fff;padding:13px;border-radius:9px;font-weight:750;margin-top:10px}
+.image-preview p{font-size:12px;color:var(--muted);margin:7px 0}
+.image-preview img{width:160px;height:107px;object-fit:cover;border-radius:8px}
+@media(max-width:900px){.admin-food-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-options{grid-template-columns:1fr}.admin-orders-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.admin-food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-food-card>img{height:100px}.admin-food-info{padding:11px}.admin-metrics{grid-template-columns:repeat(2,1fr)}.restaurant-selector select{width:100%;min-width:0}.form-container{padding:18px}.admin-table td,.admin-table th{padding:12px}}

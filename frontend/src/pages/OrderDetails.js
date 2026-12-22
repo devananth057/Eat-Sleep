@@ -1,0 +1,11 @@
+import React,{useEffect,useState} from "react";
+import {Link,useParams} from "react-router-dom";
+import {getOrderById} from "../services/orderService";
+import FoodImage from "../components/FoodImage";
+import CancelOrderButton,{displayStatus,OrderSteps,RefundInfo} from "../components/OrderActions";
+export default function OrderDetails(){
+    const {id}=useParams();const [order,setOrder]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[notice,setNotice]=useState("");
+    useEffect(()=>{let active=true;setLoading(true);setOrder(null);setError("");getOrderById(id).then(data=>{if(active)setOrder(data);}).catch(err=>{if(active)setError(err.response?.data?.message||"Unable to load order.");}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[id]);
+    const update=data=>{setOrder(data);setError("");};
+    return <main className="phase4-page"><div className="phase4-heading"><div><h1>Order details</h1><p>#{id.slice(-8).toUpperCase()}</p></div><Link to="/my-orders" className="phase4-back-link">← My orders</Link></div>{error&&<div role="alert" className="phase4-alert error">{error}</div>}{notice&&<div role="status" className="phase4-alert success">{notice}</div>}{loading?<p className="phase4-loading">Loading order…</p>:order&&<section className="phase4-panel phase4-detail-card"><div className="phase4-order-top"><h2>{order.restaurant?.name||"Restaurant"}</h2><span className={`phase4-status status-${displayStatus(order.status).toLowerCase()}`}>{displayStatus(order.status)}</span></div><p className="phase4-muted">Placed {new Date(order.createdAt).toLocaleString()} • {order.payment?.method||"Payment"} / {order.payment?.status||"Pending"}</p><OrderSteps status={order.status}/>{order.items.map((item,i)=><div className="phase4-checkout-item" key={i}><FoodImage src={item.image} alt={item.name}/><div><h3>{item.name}</h3><p>Quantity: {item.quantity}</p></div><strong>₹{(Number(item.price)*item.quantity).toFixed(2)}</strong></div>)}<div className="phase4-summary-total"><span>Order total</span><strong>₹{Number(order.total).toFixed(2)}</strong></div><RefundInfo order={order} onUpdate={update} onError={setError}/><div className="order-actions"><CancelOrderButton order={order} onUpdate={update} onError={setError} onSuccess={setNotice}/></div></section>}</main>;
+}

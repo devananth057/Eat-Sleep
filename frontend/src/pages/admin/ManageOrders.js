@@ -1,0 +1,19 @@
+import React,{useCallback,useEffect,useState} from "react";
+import {Link} from "react-router-dom";
+import {getAllOrders,updateOrderStatus} from "../../services/orderService";
+import {displayStatus,RefundInfo} from "../../components/OrderActions";
+import "../../styles/Admin.css";
+const NEXT={New:["Preparing","Cancelled"],Pending:["Preparing","Cancelled"],Confirmed:["Preparing","Cancelled"],Preparing:["Ready","Cancelled"],Ready:["Completed","Cancelled"]};
+export default function ManageOrders(){
+    const [orders,setOrders]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[updating,setUpdating]=useState(""),[filter,setFilter]=useState("All");
+    const load=useCallback(async()=>{setLoading(true);try{const data=await getAllOrders();setOrders(data.orders||[]);setError("");}catch(err){setError(err.response?.data?.message||"Unable to load orders.");}finally{setLoading(false);}},[]);
+    useEffect(()=>{load();},[load]);
+    const update=order=>setOrders(current=>current.map(o=>o._id===order._id?order:o));
+    async function changeStatus(order,status){if(status==="Cancelled"&&!window.confirm("Cancel this order? A refund will be requested for a paid Razorpay order."))return;setUpdating(order._id);setError("");try{const result=await updateOrderStatus(order._id,status);update(result.order);}catch(err){setError(err.response?.data?.message||"Unable to update status.");}finally{setUpdating("");}}
+    const statuses=["New","Preparing","Ready","Completed","Cancelled"], visible=orders.filter(o=>filter==="All"||displayStatus(o.status)===filter);
+    return <main className="admin-container"><div className="management-heading"><div><h1>Order management</h1><p>Monitor customer orders and progress.</p></div><div className="order-actions"><button className="outline-btn" disabled={loading} onClick={load}>Refresh</button><Link className="phase4-back-link" to="/admin">Dashboard</Link></div></div>
+        <div className="admin-metrics">{statuses.map(status=><button key={status} className={`metric-card ${filter===status?"selected":""}`} onClick={()=>setFilter(filter===status?"All":status)}><span>{status}</span><strong>{orders.filter(o=>displayStatus(o.status)===status).length}</strong></button>)}</div>
+        <div className="category-filters">{["All",...statuses].map(status=><button className={`filter-chip ${filter===status?"active":""}`} key={status} onClick={()=>setFilter(status)}>{status}</button>)}</div>
+        {error&&<div className="phase4-alert error">{error}</div>}{loading?<p className="phase4-loading">Loading orders…</p>:!visible.length?<section className="phase4-empty"><h2>No matching orders</h2></section>:<div className="admin-orders-grid">{visible.map(order=><article className="phase4-panel phase4-order-card" key={order._id}><div className="phase4-order-top"><div><h3>#{order._id.slice(-8).toUpperCase()}</h3><span className="phase4-muted">{new Date(order.createdAt).toLocaleString()}</span></div><span className={`phase4-status status-${displayStatus(order.status).toLowerCase()}`}>{displayStatus(order.status)}</span></div><div><strong>{order.user?.name||"Customer"}</strong><p className="phase4-muted">{order.user?.email||""} · {order.restaurant?.name||"Restaurant"}</p></div><div className="phase4-order-preview">{order.items.map((i,j)=><span key={j}>{i.name} × {i.quantity}</span>)}</div><div className="phase4-order-meta"><span>Payment: {order.payment?.status||"Pending"}</span><strong>₹{Number(order.total).toFixed(2)}</strong></div><RefundInfo order={order} onUpdate={update} onError={setError}/>{NEXT[order.status]&&<div className="order-actions">{NEXT[order.status].map(s=><button className={s==="Cancelled"?"cancel-btn":"primary-btn"} key={s} disabled={updating===order._id} onClick={()=>changeStatus(order,s)}>{s==="Cancelled"?"Cancel order":`Mark ${s.toLowerCase()}`}</button>)}</div>}</article>)}</div>}
+    </main>;
+}
