@@ -20,7 +20,8 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const app = express();
 
 app.use(cors({
-    origin: "https://frontend-37g8.vercel.app"
+    origin: process.env.FRONTEND_URL || "https://frontend-37g8.vercel.app",
+    credentials: true
 }));
 
 app.use(express.json());
